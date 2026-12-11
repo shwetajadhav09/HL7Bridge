@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Environment files (secrets). An .env.example may be committed later.
+.env
+.env.*
+!.env.example
+
+# Logs and OS / editor clutter
+*.log
+.DS_Store
+Thumbs.db
+
+# Private notes: no Markdown or PDF in the repo except the root README.md
+docs/
+*.md
+*.pdf
+!/README.md
