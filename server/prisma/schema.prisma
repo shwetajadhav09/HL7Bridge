@@ -1,0 +1,11 @@
+// HL7Bridge database schema. Models are added in later iterations
+// (see docs/architecture.md, "Data model"). The database URL lives in prisma7.config.ts.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

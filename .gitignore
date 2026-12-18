@@ -1,6 +1,8 @@
 # Dependencies and build output
 node_modules/
 dist/
+# Prisma Client is generated from prisma/schema.prisma (npm run db:generate)
+server/src/generated/
 
 # Environment files (secrets). An .env.example may be committed later.
 .env

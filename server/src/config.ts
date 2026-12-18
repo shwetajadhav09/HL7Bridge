@@ -10,6 +10,8 @@ const envSchema = z.object({
   LOG_LEVEL: z
     .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
     .default("info"),
+  // Required, no default: the server cannot do anything useful without a database.
+  DATABASE_URL: z.url(),
 });
 
 export type Config = z.infer<typeof envSchema>;

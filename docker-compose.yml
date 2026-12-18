@@ -1,0 +1,24 @@
+# Local Postgres only. The app itself runs with `npm run dev` in server/.
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: hl7bridge-postgres
+    environment:
+      POSTGRES_USER: hl7bridge
+      POSTGRES_PASSWORD: hl7bridge # local development only, never a real secret
+      POSTGRES_DB: hl7bridge # the dev database
+    ports:
+      - "5432:5432"
+    volumes:
+      # Named volume: data survives `docker compose down` (use `down -v` to wipe it).
+      - postgres-data:/var/lib/postgresql
+      # Runs once, on first start with an empty volume: creates hl7bridge_test.
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hl7bridge -d hl7bridge"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
